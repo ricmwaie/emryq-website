@@ -1,0 +1,29 @@
+# Emryq Enterprises: search engines and AI assistants are welcome to read this site.
+User-agent: *
+Allow: /
+Disallow: /deploy/
+
+# Search engines
+User-agent: Googlebot
+User-agent: Bingbot
+Allow: /
+Disallow: /deploy/
+
+# AI search and assistants (lets Emryq appear in ChatGPT, Claude, Perplexity, Gemini and Copilot answers)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: Amazonbot
+User-agent: meta-externalagent
+Allow: /
+Disallow: /deploy/
+
+Sitemap: https://emryq.co.ke/sitemap.xml

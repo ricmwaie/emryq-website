@@ -1,0 +1,136 @@
+/* Emryq site settings: change these lines once the number and email are final. */
+const EMRYQ = {
+  whatsapp: "254700000000",          // international format, digits only (no +, no spaces)
+  whatsappDisplay: "+254 7XX XXX XXX",
+  email: "hello@emryq.co.ke",
+  linkedin: "",                      // full LinkedIn page URL; the LinkedIn icon stays hidden until this is filled in
+};
+
+(function () {
+  const waBase = "https://wa.me/" + EMRYQ.whatsapp;
+  const greeting = "Hi Emryq, I'd like to talk about a website or marketing for my business.";
+
+  document.querySelectorAll("[data-wa-link]").forEach((a) => {
+    a.href = waBase + "?text=" + encodeURIComponent(greeting);
+  });
+  document.querySelectorAll("[data-wa-display]").forEach((el) => (el.textContent = EMRYQ.whatsappDisplay));
+  document.querySelectorAll("[data-email-display]").forEach((el) => (el.textContent = EMRYQ.email));
+  document.querySelectorAll("[data-linkedin]").forEach((a) => {
+    if (EMRYQ.linkedin) { a.href = EMRYQ.linkedin; a.hidden = false; }
+  });
+  document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
+
+  // Package links preselect the service in the quote form
+  const service = document.getElementById("q-service");
+  document.querySelectorAll("[data-pick]").forEach((a) => {
+    a.addEventListener("click", () => {
+      const want = a.getAttribute("data-pick");
+      [...service.options].forEach((o) => { if (o.text === want) service.value = o.value; });
+    });
+  });
+
+  const form = document.getElementById("quote-form");
+  const err = document.getElementById("q-error");
+  const done = document.getElementById("q-done");
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(form).entries());
+    const required = ["name", "business", "phone"];
+    let ok = true;
+    required.forEach((k) => {
+      const input = form.elements[k];
+      const bad = !String(f[k] || "").trim();
+      input.setAttribute("aria-invalid", bad ? "true" : "false");
+      if (bad) ok = false;
+    });
+    err.hidden = ok;
+    if (!ok) return;
+
+    const lines = [
+      "Hi Emryq, I'd like a quote.",
+      "",
+      "Name: " + f.name,
+      "Business: " + f.business,
+      "Phone: " + f.phone,
+      f.email ? "Email: " + f.email : null,
+      "Service: " + f.service,
+      "Budget: " + f.budget,
+      f.message ? "\n" + f.message : null,
+    ].filter((l) => l !== null);
+    const text = lines.join("\n");
+
+    const waHref = waBase + "?text=" + encodeURIComponent(text);
+    const mailHref = "mailto:" + EMRYQ.email +
+      "?subject=" + encodeURIComponent("Quote request: " + f.business) +
+      "&body=" + encodeURIComponent(text);
+
+    document.getElementById("q-wa").href = waHref;
+    document.getElementById("q-mail").href = mailHref;
+    done.hidden = false;
+    window.open(waHref, "_blank", "noopener");
+  });
+})();
+
+/* Services carousel: slides one card at a time, loops, pauses while the visitor is using it */
+(function () {
+  const root = document.getElementById("services-carousel");
+  if (!root) return;
+  const track = root.querySelector(".carousel-track");
+  const cards = [...track.children];
+  const bar = root.querySelector(".carousel-progress span");
+  const filters = [...root.querySelectorAll("[data-jump]")];
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const DELAY = 4500;
+  let timer = null;
+  let pausedUntil = 0;
+  let hovering = false;
+
+  const step = () => (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth);
+  const atEnd = () => track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+  const go = (dir) => {
+    if (dir > 0 && atEnd()) track.scrollTo({ left: 0 });
+    else if (dir < 0 && track.scrollLeft <= 4) track.scrollTo({ left: track.scrollWidth });
+    else track.scrollBy({ left: dir * step() });
+  };
+
+  const update = () => {
+    const max = track.scrollWidth - track.clientWidth;
+    const visible = track.clientWidth / track.scrollWidth;
+    const pos = max > 0 ? track.scrollLeft / max : 0;
+    bar.style.width = Math.min(100, (visible + pos * (1 - visible)) * 100) + "%";
+    const first = cards.find((c) => c.offsetLeft >= track.scrollLeft - 10) || cards[0];
+    filters.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.jump === first.dataset.group)));
+  };
+
+  const tick = () => {
+    if (hovering || Date.now() < pausedUntil || document.hidden) return;
+    go(1);
+  };
+  const pause = (ms) => { pausedUntil = Date.now() + ms; };
+
+  root.querySelectorAll(".carousel-btn").forEach((b) =>
+    b.addEventListener("click", () => { pause(10000); go(Number(b.dataset.dir)); })
+  );
+  filters.forEach((b) =>
+    b.addEventListener("click", () => {
+      pause(10000);
+      const target = cards.find((c) => c.dataset.group === b.dataset.jump);
+      if (target) track.scrollTo({ left: target.offsetLeft });
+    })
+  );
+  root.addEventListener("mouseenter", () => (hovering = true));
+  root.addEventListener("mouseleave", () => (hovering = false));
+  root.addEventListener("focusin", () => pause(15000));
+  track.addEventListener("touchstart", () => pause(10000), { passive: true });
+  track.addEventListener("wheel", (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) pause(10000); }, { passive: true });
+  track.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+  });
+  track.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+
+  if (!reduceMotion) timer = setInterval(tick, DELAY);
+})();
