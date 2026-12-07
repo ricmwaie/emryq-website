@@ -14,6 +14,7 @@ const EMRYQ = {
     a.href = waBase + "?text=" + encodeURIComponent(greeting);
   });
   document.querySelectorAll("[data-wa-display]").forEach((el) => (el.textContent = EMRYQ.whatsappDisplay));
+  document.querySelectorAll("[data-email-link]").forEach((a) => (a.href = "mailto:" + EMRYQ.email));
   document.querySelectorAll("[data-email-display]").forEach((el) => (el.textContent = EMRYQ.email));
   document.querySelectorAll("[data-linkedin]").forEach((a) => {
     if (EMRYQ.linkedin) { a.href = EMRYQ.linkedin; a.hidden = false; }
