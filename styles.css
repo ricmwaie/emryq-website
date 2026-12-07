@@ -636,3 +636,16 @@ a.case-shot:hover img { transform: scale(1.02); }
 .package-feature li::before { border-color: var(--c-lime); }
 .pband .care .tag, .pband .care .range { color: var(--c-lime); }
 .pband .fineprint { color: var(--night-muted); }
+
+/* Parallax bands: each its own colour */
+.services.pband { background: linear-gradient(200deg, #1f6fb2 0%, #14508a 40%, #0b2c52 100%); }
+.services.pband .swirl { color: var(--c-sky); opacity: .2; }
+.svc-glow { background: radial-gradient(circle, color-mix(in srgb, var(--c-sky) 50%, transparent) 0, transparent 70%); }
+.work { background: linear-gradient(160deg, #0f4a3a 0%, #13654a 50%, #1d7a55 100%); }
+.work .swirl { color: var(--c-lime); }
+.work .work-glow { background: radial-gradient(circle, color-mix(in srgb, var(--c-lime) 40%, transparent) 0, transparent 70%); }
+.quote { background: linear-gradient(165deg, #3b2a6b 0%, #26306e 45%, #0b2c52 100%); }
+.quote .swirl { color: var(--c-coral); opacity: .22; }
+.quote-glow { background: radial-gradient(circle, color-mix(in srgb, var(--c-sun) 35%, transparent) 0, transparent 70%); }
+.quote .eyebrow { color: var(--c-sun); }
+.quote .contact-list dt { color: var(--c-sun); }
