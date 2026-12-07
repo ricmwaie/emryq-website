@@ -176,16 +176,31 @@ document.querySelectorAll('a.brand[href="#top"]').forEach((a) =>
   window.addEventListener("resize", update);
   update();
 
+})();
+
+/* Parallax: swirl layers in featured bands, and photos that drift inside their frames */
+(function () {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const layers = [...section.querySelectorAll(".work-layer")];
+  const items = [];
+  document.querySelectorAll(".work-layer").forEach((el) => items.push({ el, box: el.closest("section"), speed: Number(el.dataset.speed), base: "" }));
+  document.querySelectorAll("[data-parallax-img]").forEach((el) => {
+    const scale = el.closest(".city-band") ? " scale(1.22)" : " scale(1.15)";
+    items.push({ el, box: el.parentElement, speed: Number(el.dataset.parallaxImg), base: scale });
+  });
+  if (!items.length) return;
   let ticking = false;
-  const parallax = () => {
+  const run = () => {
     ticking = false;
-    const r = section.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > window.innerHeight) return;
-    const offset = r.top + r.height / 2 - window.innerHeight / 2;
-    layers.forEach((l) => (l.style.transform = "translate3d(0," + (offset * Number(l.dataset.speed)).toFixed(1) + "px,0)"));
+    const vh = window.innerHeight;
+    items.forEach((it) => {
+      const r = it.box.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      const offset = r.top + r.height / 2 - vh / 2;
+      it.el.style.transform = "translate3d(0," + (offset * it.speed).toFixed(1) + "px,0)" + it.base;
+    });
   };
-  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(parallax); } }, { passive: true });
-  parallax();
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(run); } };
+  window.addEventListener("scroll", req, { passive: true });
+  window.addEventListener("resize", req);
+  run();
 })();
