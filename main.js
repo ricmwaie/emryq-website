@@ -1,8 +1,8 @@
 /* Emryq site settings: change these lines once the number and email are final. */
 const EMRYQ = {
-  whatsapp: "254700000000",          // international format, digits only (no +, no spaces)
-  whatsappDisplay: "+254 7XX XXX XXX",
-  email: "hello@emryq.co.ke",
+  whatsapp: "254723394134",          // international format, digits only (no +, no spaces)
+  whatsappDisplay: "+254 723 394 134",
+  email: "mwaieric@gmail.com",
   linkedin: "",                      // full LinkedIn page URL; the LinkedIn icon stays hidden until this is filled in
 };
 
