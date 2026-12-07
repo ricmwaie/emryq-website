@@ -574,3 +574,65 @@ a.case-shot:hover img { transform: scale(1.02); }
 .quote-glow { right: -10%; top: -20%; left: auto; }
 .site-footer { border-top: 1px solid color-mix(in srgb, var(--night-ink) 10%, transparent); }
 .process .section-head .section-title { margin-bottom: 0; }
+
+/* Wider palette: blues, greens and a warm sun accent alongside the core teal */
+:root {
+  --c-ocean: #1f6fb2;  /* bright ocean blue */
+  --c-sky: #5bb8e8;    /* light sky blue */
+  --c-leaf: #2e9e6a;   /* fresh green */
+  --c-lime: #a6d96a;   /* lime highlight */
+  --c-sun: #f2b544;    /* warm sun accent, used sparingly */
+  --c-coral: #ef7d5a;  /* coral pop for small details */
+}
+/* Service groups each get their own colour */
+.package { border-top: 4px solid var(--g, var(--accent)); }
+.package[data-group="web"] { --g: var(--c-ocean); }
+.package[data-group="design"] { --g: var(--c-coral); }
+.package[data-group="marketing"] { --g: var(--c-leaf); }
+.package .tag, .package .range { color: var(--g, var(--accent)); }
+.package li::before { border-color: var(--g, var(--accent)); }
+.package .pkg-link { background: var(--g, var(--accent)); }
+.package-feature { --g: var(--c-lime); }
+.pband .package-feature .tag, .pband .package-feature .range { color: var(--c-lime); }
+.pband .carousel-filters button[data-jump="web"][aria-pressed="true"] { background: var(--c-sky); border-color: var(--c-sky); }
+.pband .carousel-filters button[data-jump="design"][aria-pressed="true"] { background: var(--c-coral); border-color: var(--c-coral); color: #ffffff; }
+.pband .carousel-filters button[data-jump="marketing"][aria-pressed="true"] { background: var(--c-lime); border-color: var(--c-lime); }
+/* Steps: a different colour per step */
+.steps li:nth-child(1) .step-icon { background: linear-gradient(145deg, var(--c-sky), var(--c-ocean)); }
+.steps li:nth-child(2) .step-icon { background: linear-gradient(145deg, var(--accent), #0f5e68); }
+.steps li:nth-child(3) .step-icon { background: linear-gradient(145deg, var(--c-sun), #d98c1f); }
+.steps li:nth-child(4) .step-icon { background: linear-gradient(145deg, var(--c-coral), #c85a3a); }
+.steps li:nth-child(5) .step-icon { background: linear-gradient(145deg, var(--c-lime), var(--c-leaf)); }
+.steps li:nth-child(1)::before { color: color-mix(in srgb, var(--c-ocean) 25%, transparent); }
+.steps li:nth-child(3)::before { color: color-mix(in srgb, var(--c-sun) 40%, transparent); }
+.steps li:nth-child(4)::before { color: color-mix(in srgb, var(--c-coral) 30%, transparent); }
+.steps li:nth-child(5)::before { color: color-mix(in srgb, var(--c-leaf) 30%, transparent); }
+/* Why cards: coloured accent bars */
+.why-grid > div { border-left: 4px solid var(--w, var(--accent)); }
+.why-grid > div:nth-child(1) { --w: var(--c-ocean); }
+.why-grid > div:nth-child(2) { --w: var(--c-leaf); }
+.why-grid > div:nth-child(3) { --w: var(--c-sun); }
+.why-grid > div:nth-child(4) { --w: var(--c-coral); }
+/* Case studies: one colour per project */
+.case:nth-child(1) .case-tag { color: var(--c-leaf); }
+.case:nth-child(2) .case-tag { color: var(--c-coral); }
+.case:nth-child(3) .case-tag { color: var(--c-ocean); }
+.case:nth-child(1) { border-top: 4px solid var(--c-leaf); }
+.case:nth-child(2) { border-top: 4px solid var(--c-coral); }
+.case:nth-child(3) { border-top: 4px solid var(--c-ocean); }
+/* Glows in the featured bands pick up the new colours */
+.svc-glow { background: radial-gradient(circle, color-mix(in srgb, var(--c-ocean) 55%, transparent) 0, transparent 70%); }
+.work .work-glow { background: radial-gradient(circle, color-mix(in srgb, var(--c-leaf) 50%, transparent) 0, transparent 70%); }
+.quote-glow { background: radial-gradient(circle, color-mix(in srgb, var(--c-sky) 40%, transparent) 0, transparent 70%); }
+/* Small warm touches */
+.faq-list details[open] summary::after { background: var(--c-sun); color: var(--night); }
+.faq-list details[open] { border-color: var(--c-sun); }
+.process .eyebrow { color: var(--c-ocean); }
+.faq .eyebrow { color: var(--c-coral); }
+.quote .eyebrow, .work .eyebrow { color: var(--c-lime); }
+.package[data-group="design"] .pkg-link { background: #c9573a; }
+.package-feature .pkg-link, .pband .package-feature .pkg-link { background: var(--c-lime); color: var(--night); }
+.package-feature .pkg-link:hover { background: #ffffff; }
+.package-feature li::before { border-color: var(--c-lime); }
+.pband .care .tag, .pband .care .range { color: var(--c-lime); }
+.pband .fineprint { color: var(--night-muted); }
