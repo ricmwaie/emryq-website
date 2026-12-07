@@ -135,3 +135,57 @@ const EMRYQ = {
 
   if (!reduceMotion) timer = setInterval(tick, DELAY);
 })();
+
+/* Logo goes back to the very top of the page */
+document.querySelectorAll('a.brand[href="#top"]').forEach((a) =>
+  a.addEventListener("click", (e) => {
+    e.preventDefault();
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  })
+);
+
+/* Case studies: horizontal slider with arrows, keys and progress, plus a parallax background */
+(function () {
+  const section = document.getElementById("work");
+  const track = document.getElementById("work-track");
+  if (!section || !track) return;
+  const cards = [...track.children];
+  const bar = section.querySelector(".work-progress span");
+  const step = () => (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth);
+  const go = (dir) => {
+    const max = track.scrollWidth - track.clientWidth;
+    if (dir > 0 && track.scrollLeft >= max - 4) track.scrollTo({ left: 0 });
+    else if (dir < 0 && track.scrollLeft <= 4) track.scrollTo({ left: max });
+    else track.scrollBy({ left: dir * step() });
+  };
+  section.querySelectorAll("[data-work-dir]").forEach((b) => b.addEventListener("click", () => go(Number(b.dataset.workDir))));
+  track.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+  });
+  const update = () => {
+    if (!bar) return;
+    const max = track.scrollWidth - track.clientWidth;
+    const visible = track.clientWidth / track.scrollWidth;
+    const pos = max > 0 ? track.scrollLeft / max : 0;
+    bar.style.width = Math.min(100, (visible + pos * (1 - visible)) * 100) + "%";
+  };
+  track.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const layers = [...section.querySelectorAll(".work-layer")];
+  let ticking = false;
+  const parallax = () => {
+    ticking = false;
+    const r = section.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > window.innerHeight) return;
+    const offset = r.top + r.height / 2 - window.innerHeight / 2;
+    layers.forEach((l) => (l.style.transform = "translate3d(0," + (offset * Number(l.dataset.speed)).toFixed(1) + "px,0)"));
+  };
+  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(parallax); } }, { passive: true });
+  parallax();
+})();
