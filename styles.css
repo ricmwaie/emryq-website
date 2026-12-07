@@ -482,3 +482,5 @@ a.case-shot:hover img { transform: scale(1.03); }
 .case-link:hover { text-decoration: underline; }
 @media (max-width: 960px) { .work-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .work-grid { grid-template-columns: 1fr; } .work { padding-block: 56px; } }
+.work-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 920px; }
+@media (max-width: 640px) { .work-grid-2 { grid-template-columns: 1fr; } }
