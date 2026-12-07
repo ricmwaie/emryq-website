@@ -30,7 +30,7 @@ Pricing for every service is on enquiry: Emryq holds a free 20-minute scoping ca
 
 Manufacturers and B2B firms, associations and NGOs, food and hospitality, and betting and gaming brands, plus clinics, schools, salons, restaurants, hotels, professional firms, real estate and retailers.
 
-Clients include London Distillers, Steel Structures Ltd, Color Labels Kenya, Allergy Society of Kenya, Kenya ENT Society, eaacdafrica.org, The Chocolate Bar, Aircraft Leasing Services, Betafriq, Wezabet and Betnare.
+Clients include London Distillers, Steel Structures Ltd, Color Labels Kenya, Allergy Society of Kenya, Kenya ENT Society, eaacdafrica.org, The Chocolate Bar, Aircraft Leasing Services, Betafriq, Wezabet, Betnare and CIVO Laboratory.
 
 ## Free offer
 
@@ -39,3 +39,4 @@ A free audit of a business's website and Google listing, with a short list of fi
 ## Case studies (websites built by Emryq)
 - Kenya ENT Society (medical association): https://kenyaentsociety.or.ke
 - Eastern Africa Academy of Childhood Disability (regional association): https://eaacdafrica.org
+- CIVO Laboratory Ltd (geotechnical and materials testing): https://civolab.co.ke
