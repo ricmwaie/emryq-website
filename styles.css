@@ -527,3 +527,50 @@ a.case-shot:hover img { transform: scale(1.02); }
 .audit-photo { will-change: transform; }
 @media (max-width: 640px) { .services.pband { padding-block: 64px; } }
 @media (prefers-reduced-motion: reduce) { .city-band img { transform: none; } }
+
+/* How it works: icon step cards that rise into view */
+.process { background: var(--tint); border: 0; padding-block: 96px; }
+.process .section-head { margin-bottom: 40px; }
+.process .eyebrow, .faq .eyebrow { color: var(--accent); margin: 0; }
+.steps { gap: 18px; }
+.steps li { padding: 26px 22px 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); gap: 10px; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.steps li:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: 0 18px 36px -24px rgba(11, 44, 61, .45); }
+.steps li::before { top: 18px; left: auto; right: 18px; width: auto; height: auto; border: 0; background: none; font-size: 2rem; line-height: 1; color: color-mix(in srgb, var(--accent) 22%, transparent); content: "0" counter(step); font-family: var(--font-display); }
+.steps li:not(:last-child)::after { top: 50px; left: auto; right: -19px; width: 20px; height: 2px; background: var(--accent-soft); }
+.step-icon { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; color: #ffffff; background: linear-gradient(145deg, var(--accent), var(--night)); margin-bottom: 6px; box-shadow: 0 10px 20px -12px var(--accent); }
+@media (max-width: 1100px) and (min-width: 901px) { .steps li::before { font-size: 1.5rem; } }
+@media (max-width: 900px) { .steps li:not(:last-child)::after { display: none; } }
+.reveal { opacity: 0; transform: translateY(24px); }
+.reveal.is-in { opacity: 1; transform: none; transition: opacity .6s ease, transform .6s ease; transition-delay: var(--d, 0s); }
+.reveal.is-in:hover { transform: translateY(-4px); transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+
+/* FAQ: card-style questions beside a sticky help card */
+.faq { padding-block: 96px; }
+.faq-aside { display: grid; gap: 14px; position: sticky; top: 110px; }
+.faq-aside > p:not(.eyebrow) { color: var(--muted); }
+.faq-help { margin-top: 14px; padding: 24px; border-radius: var(--radius); background: var(--night); color: var(--night-ink); display: grid; gap: 10px; justify-items: start; position: relative; overflow: hidden; }
+.faq-help::after { content: ""; position: absolute; width: 220px; aspect-ratio: 1; right: -70px; bottom: -90px; background: var(--accent-soft); opacity: .15; -webkit-mask: url("assets/emryq-swirl-mask.png") center / contain no-repeat; mask: url("assets/emryq-swirl-mask.png") center / contain no-repeat; }
+.faq-help p { color: var(--night-muted); }
+.faq-help .faq-help-title { font-family: var(--font-display); font-size: var(--step-1); color: var(--night-ink); }
+.faq-list { border-top: 0; gap: 12px; }
+.faq-list details { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding-inline: 22px; transition: border-color .2s, box-shadow .2s; }
+.faq-list details:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.faq-list details[open] { border-color: var(--accent); box-shadow: 0 16px 32px -24px rgba(11, 44, 61, .45); }
+.faq-list summary::after { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--tint); right: 0; font-size: 1.1rem; }
+.faq-list details[open] summary::after { background: var(--accent); color: #ffffff; }
+@media (max-width: 900px) { .faq-aside { position: static; } }
+
+/* Quote: dark featured band with a parallax background */
+.quote { position: relative; overflow: hidden; isolation: isolate; padding-block: 96px; background: linear-gradient(170deg, #0f3d50 0%, var(--night) 70%); color: var(--night-ink); }
+.quote .eyebrow { margin: 0; }
+.quote-copy > p { color: var(--night-muted); }
+.quote .contact-list dt { color: var(--accent-soft); }
+.quote .contact-list div:last-child dd { color: var(--night-muted); }
+.quote .social a { color: var(--night-ink); border-color: color-mix(in srgb, var(--night-ink) 25%, transparent); }
+.quote .social a:hover { color: var(--accent-soft); border-color: var(--accent-soft); }
+.quote-form { color: var(--ink); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6); }
+.quote-swirl { width: 560px; left: -200px; bottom: -160px; }
+.quote-glow { right: -10%; top: -20%; left: auto; }
+.site-footer { border-top: 1px solid color-mix(in srgb, var(--night-ink) 10%, transparent); }
+.process .section-head .section-title { margin-bottom: 0; }

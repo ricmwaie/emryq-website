@@ -204,3 +204,15 @@ document.querySelectorAll('a.brand[href="#top"]').forEach((a) =>
   window.addEventListener("resize", req);
   run();
 })();
+
+/* Reveal step cards as they scroll into view */
+(function () {
+  const els = [...document.querySelectorAll(".reveal")];
+  if (!els.length) return;
+  els.forEach((el, i) => el.style.setProperty("--d", (i % 5) * 0.08 + "s"));
+  if (!("IntersectionObserver" in window)) { els.forEach((el) => el.classList.add("is-in")); return; }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
+  }, { threshold: 0.2 });
+  els.forEach((el) => io.observe(el));
+})();
