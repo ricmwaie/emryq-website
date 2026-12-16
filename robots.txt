@@ -2,12 +2,14 @@
 User-agent: *
 Allow: /
 Disallow: /deploy/
+Disallow: /tools/
 
 # Search engines
 User-agent: Googlebot
 User-agent: Bingbot
 Allow: /
 Disallow: /deploy/
+Disallow: /tools/
 
 # AI search and assistants (lets Emryq appear in ChatGPT, Claude, Perplexity, Gemini and Copilot answers)
 User-agent: OAI-SearchBot
@@ -25,5 +27,6 @@ User-agent: Amazonbot
 User-agent: meta-externalagent
 Allow: /
 Disallow: /deploy/
+Disallow: /tools/
 
 Sitemap: https://emryq.co.ke/sitemap.xml

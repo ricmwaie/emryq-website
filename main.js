@@ -4,6 +4,9 @@ const EMRYQ = {
   whatsappDisplay: "+254 723 394 134",
   email: "mwaieric@gmail.com",
   linkedin: "",                      // full LinkedIn page URL; the LinkedIn icon stays hidden until this is filled in
+  // Web3Forms access key (free, from web3forms.com): every quote-form enquiry is also emailed to the address
+  // the key was created with. Leave empty to turn email copies off. The key is safe to publish.
+  web3formsKey: "bf17db37-9019-4681-aa9f-6f2b365f482c",
 };
 
 (function () {
@@ -11,7 +14,7 @@ const EMRYQ = {
   const greeting = "Hi Emryq, I'd like to talk about a website or marketing for my business.";
 
   document.querySelectorAll("[data-wa-link]").forEach((a) => {
-    a.href = waBase + "?text=" + encodeURIComponent(greeting);
+    a.href = waBase + "?text=" + encodeURIComponent(a.getAttribute("data-wa-text") || greeting);
   });
   document.querySelectorAll("[data-wa-display]").forEach((el) => (el.textContent = EMRYQ.whatsappDisplay));
   document.querySelectorAll("[data-email-link]").forEach((a) => (a.href = "mailto:" + EMRYQ.email));
@@ -21,18 +24,48 @@ const EMRYQ = {
   });
   document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
+  const form = document.getElementById("quote-form");
+  if (!form) return; // service pages have no quote form
+
   // Package links preselect the service in the quote form
   const service = document.getElementById("q-service");
+  const pick = (want) => [...service.options].forEach((o) => { if (o.text === want) service.value = o.value; });
+  const fromUrl = new URLSearchParams(location.search).get("service");
+  if (fromUrl) pick(fromUrl);
   document.querySelectorAll("[data-pick]").forEach((a) => {
-    a.addEventListener("click", () => {
-      const want = a.getAttribute("data-pick");
-      [...service.options].forEach((o) => { if (o.text === want) service.value = o.value; });
-    });
+    a.addEventListener("click", () => pick(a.getAttribute("data-pick")));
   });
 
-  const form = document.getElementById("quote-form");
   const err = document.getElementById("q-error");
   const done = document.getElementById("q-done");
+  const sent = document.getElementById("q-sent");
+
+  // Emails a copy of the enquiry, so it isn't lost if the visitor never presses send in WhatsApp
+  const emailCopy = (f) => {
+    if (!EMRYQ.web3formsKey || f.botcheck) return;
+    const data = {
+      access_key: EMRYQ.web3formsKey,
+      subject: "New enquiry: " + f.service + " for " + f.business,
+      from_name: "Emryq website",
+      Name: f.name,
+      Business: f.business,
+      Phone: f.phone,
+      Service: f.service,
+      Budget: f.budget,
+      Message: f.message || "(none)",
+      Page: location.href,
+    };
+    if (f.email) { data.email = f.email; data["Email"] = f.email; }
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(data),
+      keepalive: true,
+    })
+      .then((r) => r.json())
+      .then((r) => { if (r && r.success && sent) sent.hidden = false; })
+      .catch(() => {});
+  };
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -69,6 +102,7 @@ const EMRYQ = {
     document.getElementById("q-wa").href = waHref;
     document.getElementById("q-mail").href = mailHref;
     done.hidden = false;
+    emailCopy(f);
     window.open(waHref, "_blank", "noopener");
   });
 })();
