@@ -221,7 +221,7 @@ SERVICES = [
         "proof": "logos",
         "steps": [("Brief and date", "Tell us the goal and the day."), ("Plan", "Hashtag, posts and graphics for your approval."), ("Campaign day", "The team posts and engages live."), ("Report", "How far it went, with screenshots.")],
         "faqs": [
-            ("How far ahead should I book?", "As early as you can, ideally a week or more before your date, so there's time to plan the hashtag and content."),
+            ("How far ahead should I book?", "At least 48 hours before your date. Booking earlier gives more time to plan the hashtag and content."),
             ("Is trending guaranteed?", "Trends depend on what else is happening that day. We plan the timing and volume to give your hashtag the best chance, and report exactly how it performed."),
             ("Can it run alongside ads or influencers?", "Yes. Combining a trend with X ads or influencer posts gives your launch more reach."),
         ],
