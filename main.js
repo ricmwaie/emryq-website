@@ -6,7 +6,7 @@ const EMRYQ = {
   linkedin: "",                      // full LinkedIn page URL; the LinkedIn icon stays hidden until this is filled in
   // Web3Forms access key (free, from web3forms.com): every quote-form enquiry is also emailed to the address
   // the key was created with. Leave empty to turn email copies off. The key is safe to publish.
-  web3formsKey: "",
+  web3formsKey: "bf17db37-9019-4681-aa9f-6f2b365f482c",
 };
 
 (function () {

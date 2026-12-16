@@ -187,9 +187,9 @@ SERVICES = [
         "steps": [("Sender ID", "We set up your business name as the sender."), ("Contacts", "Upload and group your customer list."), ("Schedule", "We help word it and pick the time."), ("Send and report", "Delivery report after every campaign.")],
         "faqs": [
             ("What is a sender ID?", "It's the name customers see instead of a phone number, for example YOURBRAND. We handle the application with the mobile networks for you."),
-            ("How long does setup take?", "The networks have to approve a new sender ID, which can take a few days or more. We start the application as soon as you confirm."),
+            ("How long does setup take?", "Safaricom usually approves a new sender ID within a few working days. Airtel and Telkom can take 7 to 14 working days. We start the application as soon as you confirm."),
             ("Can I use my own customer list?", "Yes, as long as your contacts agreed to hear from you. Every campaign includes a simple way to opt out."),
-            ("How is Bulk SMS priced?", "By the number of messages you send. Tell us roughly how many customers you have and how often you'll send, and we'll quote."),
+            ("How is Bulk SMS priced?", "By the number of messages you send, plus a one-time fee to register your sender ID with the networks. Tell us roughly how many customers you have and how often you'll send, and we'll quote."),
         ],
     },
     {
